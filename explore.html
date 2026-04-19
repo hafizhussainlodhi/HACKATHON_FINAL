@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Explore Feed - HelpHub AI</title>
+        <style>
+        :root {
+            --primary-dark: #1a2b2b;
+            --primary-green: #1a6b5a;
+            --bg-light: #fdfdfb;
+            --text-gray: #555;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* Premium Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-green); border-radius: 10px; }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f3;
+            color: #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; background: white; position: sticky; top: 0; z-index: 100;
+        }
+        .nav-links { display: flex; gap: 20px; list-style: none; color: var(--text-gray); font-size: 14px; }
+        .nav-links li.active { color: var(--primary-green); font-weight: bold; }
+
+        /* Hero */
+        .hero {
+            background: var(--primary-dark);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 24px;
+            margin: 20px auto;
+            max-width: 1200px;
+        }
+        .hero h1 { font-size: 2.2rem; margin: 0; }
+        .hero p { opacity: 0.8; margin-top: 10px; font-size: 14px; }
+
+        /* Layout Container */
+        .explore-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 50px auto;
+            padding: 0 20px;
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+        }
+        .filter-group { margin-bottom: 25px; }
+        .filter-group label { display: block; font-size: 12px; font-weight: bold; color: var(--primary-green); text-transform: uppercase; margin-bottom: 10px; }
+        .filter-input {
+            width: 100%; padding: 12px; border: 1px solid #eee; border-radius: 12px;
+            background: #f9fbfa; font-size: 14px; outline: none;
+        }
+
+        /* Feed Cards */
+        .feed { display: flex; flex-direction: column; gap: 20px; }
+        .request-card {
+            background: white; padding: 25px; border-radius: 20px;
+            box-shadow: var(--card-shadow); transition: 0.3s;
+        }
+        .request-card:hover { transform: translateY(-5px); }
+
+        .badge-row { display: flex; gap: 8px; margin-bottom: 12px; }
+        .badge { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge.web { background: #e8f3f0; color: #1a6b5a; }
+        .badge.high { background: #fff1f0; color: #f5222d; }
+        .badge.solved { background: #f0f7f4; color: #52c41a; }
+
+        .request-card h3 { margin: 10px 0; font-size: 18px; color: var(--primary-dark); }
+        .request-card p { font-size: 14px; color: var(--text-gray); line-height: 1.6; margin-bottom: 20px; }
+
+        .card-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid #f0f0f0; padding-top: 15px;
+        }
+        .user-info span { font-size: 13px; font-weight: 600; }
+        .user-info small { color: gray; display: block; font-size: 11px; }
+
+        .btn-details {
+            padding: 10px 20px; border-radius: 20px; border: 1px solid #ddd;
+            background: white; cursor: pointer; font-weight: 600; transition: 0.2s;
+        }
+        .btn-details:hover { background: #f5f5f5; }
+
+    </style>
+    </head>
+    <body>
+
+        <nav class="navbar">
+            <div
+                style="font-weight:bold; display:flex; align-items:center; gap:8px;">
+                <div
+                    style="background:var(--primary-green); color:white; padding:5px 10px; border-radius:6px;">H</div>
+                HelpHub AI
+            </div>
+            <ul class="nav-links">
+                <li onclick="location.href='dashboard.html'">Dashboard</li>
+                <li class="active">Explore</li>
+                <li>Leaderboard</li>
+                <li>Notifications</li>
+            </ul>
+            <div
+                style="width:35px; height:35px; background:#ddd; border-radius:50%;"></div>
+        </nav>
+
+        <div class="hero">
+            <span>EXPLORE / FEED</span>
+            <h1>Browse help requests with filterable community context.</h1>
+            <p>Filter by category, urgency, skills, and location to surface the
+                best matches.</p>
+        </div>
+
+        <div class="explore-container">
+            <aside class="sidebar">
+                <h2 style="margin-top:0;">Refine the feed</h2>
+
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select class="filter-input">
+                        <option>All categories</option>
+                        <option>Web Development</option>
+                        <option>Design</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Urgency</label>
+                    <select class="filter-input">
+                        <option>All urgency levels</option>
+                        <option>High</option>
+                        <option>Medium</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Skills</label>
+                    <input type="text" class="filter-input"
+                        placeholder="React, Figma, Git/GitHub">
+                </div>
+
+                <div class="filter-group">
+                    <label>Location</label>
+                    <input type="text" class="filter-input"
+                        placeholder="Karachi, Lahore, Remote">
+                </div>
+
+                <div style="padding: 0 10px; margin-bottom: 20px;">
+                    <button class="btn-create-main" onclick="openModal()">
+                        <span class="plus-icon">+</span> Post New Request
+                    </button>
+                </div>
+            </aside>
+
+            <main class="feed">
+                <div class="request-card">
+                    <div class="badge-row">
+                        <span class="badge web">Web Development</span>
+                        <span class="badge high">High</span>
+                        <span class="badge solved">Solved</span>
+                    </div>
+                    <h3>Need help making my portfolio responsive before demo
+                        day</h3>
+                    <p>My HTML/CSS portfolio breaks on tablets and I need layout
+                        guidance before tomorrow evening.</p>
+                    <div class="card-footer">
+                        <div class="user-info">
+                            <span>Sara Noor</span>
+                            <small>Karachi • 1 helper interested</small>
+                        </div>
+                        <button class="btn-details">Open details</button>
+                    </div>
+                </div>
+
+                <div class="request-card">
+                    <div class="badge-row">
+                        <span class="badge"
+                            style="background:#eef2ff; color:#444;">Design</span>
+                        <span class="badge"
+                            style="background:#fffbe6; color:#faad14;">Medium</span>
+                        <span class="badge"
+                            style="background:#f0f7f4; color:#52c41a;">Open</span>
+                    </div>
+                    <h3>Looking for Figma feedback on a volunteer event
+                        poster</h3>
+                    <p>I have a draft poster for a campus community event and
+                        want sharper hierarchy and spacing.</p>
+                    <div class="card-footer">
+                        <div class="user-info">
+                            <span>Ayesha Khan</span>
+                            <small>Lahore • 1 helper interested</small>
+                        </div>
+                        <button class="btn-details">Open details</button>
+                    </div>
+                </div>
+
+                <div class="request-card">
+                    <div class="badge-row">
+                        <span class="badge"
+                            style="background:#f9f0ff; color:#722ed1;">Career</span>
+                        <span class="badge"
+                            style="background:#f5f5f5; color:#8c8c8c;">Low</span>
+                        <span class="badge solved">Solved</span>
+                    </div>
+                    <h3>Need portfolio interview support for internship
+                        applications</h3>
+                    <p>Applying to frontend internships and need someone to
+                        practice behavioral and technical interview
+                        questions.</p>
+                    <div class="card-footer">
+                        <div class="user-info">
+                            <span>Sara Noor</span>
+                            <small>Remote • 2 helpers interested</small>
+                        </div>
+                        <button class="btn-details">Open details</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <script>
+  // --- Navigation Helpers ---
+  function navigateToExplore() {
+    window.location.href = "http://127.0.0.1:5500/frontend/explore.html";
+  }
+
+  const gotofeed = document.getElementById("gotofeed");
+  if (gotofeed) {
+    gotofeed.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateToExplore();
+    });
+  }
+
+  // --- Dynamic Dashboard Logic ---
+  async function initDashboard() {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      window.location.href = "auth.html";
+      return;
+    }
+
+    try {
+      // 1. Fetch User Data (For Greeting)
+      const userRes = await fetch("http://localhost:3000/user/me", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const userData = await userRes.json();
+
+      if (userData.success) {
+        const nameElement = document.getElementById("user-greeting");
+        if (nameElement) {
+          nameElement.innerText = `Welcome back, ${userData.user.username}.`;
+        }
+      }
+
+      // 2. Fetch Recent Requests (To replace Dummy Data)
+      const reqRes = await fetch("http://localhost:3000/api/v1/request/all");
+      const reqData = await reqRes.json();
+
+      // Maan lo aapka container jisme cards hain wo ".stats-grid" hai ya koi aur 
+      // Main yahan ek container select kar raha hoon jisme dashboard cards aate hain
+      const requestContainer = document.querySelector(".stats-grid"); 
+
+      if (reqData.success && requestContainer) {
+        // Pehle dummy content clear karo (sirf cards wala hissa)
+        requestContainer.innerHTML = ''; 
+
+        // Sirf top 3 recent requests dikhate hain dashboard pe
+        const recentRequests = reqData.requests.slice(0, 3);
+
+        recentRequests.forEach(req => {
+          const card = `
+            <div class="stat-card" style="cursor:pointer" onclick="window.location.href='mock.html?id=${req._id}'">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                 <span style="font-size:12px; font-weight:bold; color:#1a6b5a; text-transform:uppercase;">${req.category}</span>
+                 <span style="font-size:10px; background:#e8f3f0; padding:2px 8px; border-radius:10px;">${req.status}</span>
+              </div>
+              <h3 style="margin:10px 0; font-size:16px;">${req.title}</h3>
+              <p style="font-size:13px; color:#666;">${req.description.substring(0, 60)}...</p>
+              <div style="margin-top:15px; font-size:12px; font-weight:bold;">
+                By: ${req.userId.username}
+              </div>
+            </div>
+          `;
+          requestContainer.insertAdjacentHTML('beforeend', card);
+        });
+      }
+
+    } catch (error) {
+      console.error("Dashboard Fetch Error:", error);
+    }
+  }
+
+  // --- Nav Links & Logo Logic ---
+  document.querySelectorAll(".nav-links li").forEach((link) => {
+    link.addEventListener("click", function () {
+      const page = this.getAttribute("data-page");
+      if (page === "explore") navigateToExplore();
+      else if (page === "dashboard") console.log("Already on dashboard");
+      else alert(`${page} page coming soon!`);
+    });
+  });
+
+  const logo = document.querySelector(".navbar div:first-child");
+  if (logo) {
+    logo.style.cursor = "pointer";
+    logo.addEventListener("click", () => {
+      window.location.href = "http://127.0.0.1:5500/frontend/dashboard.html";
+    });
+  }
+
+  window.onload = initDashboard;
+</script>
+    </body>
+</html>

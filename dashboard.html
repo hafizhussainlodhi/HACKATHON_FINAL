@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dashboard - HelpHub AI</title>
+        <style>
+      /* CSS Variables for Theme Consistency */
+      :root {
+        --primary-dark: #1a2b2b;
+        --primary-green: #1a6b5a;
+        --accent-teal: #00a63d;
+        --bg-off-white: #fdfdfb;
+        --text-gray: #555;
+        --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Premium Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-off-white);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary-green);
+        border-radius: 10px;
+        border: 3px solid var(--bg-off-white);
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, sans-serif;
+        background-color: #f4f6f3;
+        color: #333;
+      }
+
+      /* Navbar */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 5%;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+        font-weight: 500;
+        color: var(--text-gray);
+      }
+
+      .nav-links li {
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .nav-links li:hover {
+        color: var(--primary-green);
+      }
+
+      .nav-links li.active {
+        color: var(--primary-green);
+        background: #e8f3f0;
+        padding: 8px 15px;
+        border-radius: 20px;
+      }
+
+      /* Main Layout */
+      .dashboard-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+      }
+
+      /* Hero Header */
+      .welcome-card {
+        background: var(--primary-dark);
+        color: white;
+        padding: 40px;
+        border-radius: 24px;
+        margin-bottom: 30px;
+      }
+
+      .welcome-card h1 {
+        font-size: 2.5rem;
+        margin: 0;
+      }
+      .welcome-card p {
+        opacity: 0.8;
+        margin-top: 10px;
+      }
+
+      /* Stats Grid */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+      }
+
+      .stat-card h3 {
+        font-size: 12px;
+        color: var(--primary-green);
+        text-transform: uppercase;
+        margin-top: 0;
+      }
+      .stat-card .value {
+        font-size: 28px;
+        font-weight: 700;
+        margin: 10px 0;
+      }
+      .stat-card .desc {
+        font-size: 13px;
+        color: var(--text-gray);
+      }
+
+      /* Two Column Layout */
+      .content-grid {
+        display: grid;
+        grid-template-columns: 2fr 1.2fr;
+        gap: 30px;
+      }
+
+      .section-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: var(--primary-dark);
+      }
+
+      /* Request Cards */
+      .request-card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid #edf2ef;
+      }
+
+      .tag-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+      .tag {
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .tag.cat {
+        background: #e8f3f0;
+        color: #1a6b5a;
+      }
+      .tag.urgency {
+        background: #fff1f0;
+        color: #f5222d;
+      }
+
+      .request-card h4 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+      }
+      .request-card p {
+        font-size: 14px;
+        color: var(--text-gray);
+        line-height: 1.5;
+      }
+
+      /* Right Side Panels */
+      .panel {
+        background: white;
+        padding: 25px;
+        border-radius: 24px;
+        margin-bottom: 30px;
+        box-shadow: var(--card-shadow);
+      }
+
+      .notification-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        background: #f9fbfa;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        font-size: 13px;
+      }
+
+      .badge-unread {
+        background: #fff1f0;
+        color: #f5222d;
+        padding: 2px 8px;
+        border-radius: 5px;
+        font-size: 10px;
+      }
+
+      .btn-action {
+        background: var(--bg-off-white);
+        border: 1px solid #ddd;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+    </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div style="display: flex; align-items: center; gap: 10px">
+                <div
+                    style="
+            background: var(--primary-green);
+            color: white;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+          ">
+                    H
+                </div>
+                <span style="font-weight: bold; font-size: 18px">HelpHub
+                    AI</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="dashboard">Dashboard</li>
+                <li data-page="explore">Explore</li>
+                <li data-page="create">Create Request</li>
+                <li data-page="messages">Messages</li>
+                <li data-page="profile">Profile</li>
+            </ul>
+            <div style="display: flex; gap: 10px">
+                <button class="btn-action">Notifications</button>
+                <button
+                    style="
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+          ">
+                    Open AI Center
+                </button>
+            </div>
+        </nav>
+
+        <div class="dashboard-container">
+            <div class="welcome-card">
+                <span
+                    style="font-size: 12px; font-weight: bold; opacity: 0.7">DASHBOARD</span>
+                <h1 id="user-greeting">Welcome back, User.</h1>
+                <p>
+                    Your command center for requests, AI insights, helper
+                    momentum, and
+                    live community activity.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Trust Score</h3>
+                    <div class="value">92%</div>
+                    <div class="desc">
+                        Driven by solved requests and consistent support.
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Helping</h3>
+                    <div class="value">2</div>
+                    <div class="desc">
+                        Requests where you are currently listed as a helper.
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Open Requests</h3>
+                    <div class="value">2</div>
+                    <div class="desc">
+                        Community requests currently active across the feed.
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>AI Pulse</h3>
+                    <div class="value">1 Trends</div>
+                    <div class="desc">
+                        Trend count detected in the latest request activity.
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div>
+                    <div
+                        style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            ">
+                        <h2 class="section-title">What the community needs right
+                            now</h2>
+                        <span
+                            id="gotofeed"
+                            style="
+                color: var(--primary-green);
+                font-weight: 600;
+                cursor: pointer;
+              ">Go to feed →</span>
+                    </div>
+
+                    <div class="request-card">
+                        <div class="tag-row">
+                            <span class="tag cat">Web Development</span>
+                            <span class="tag urgency">High</span>
+                            <span class="tag cat"
+                                style="background: #f0f7f4">Open</span>
+                        </div>
+                        <h4>Need help making my portfolio responsive before demo
+                            day</h4>
+                        <p>
+                            My HTML/CSS portfolio breaks on tablets and I need
+                            layout guidance
+                            before tomorrow evening.
+                        </p>
+                        <div
+                            style="
+                display: flex;
+                justify-content: space-between;
+                margin-top: 20px;
+                align-items: center;
+              ">
+                            <span style="font-size: 13px; font-weight: 600">Sara
+                                Noor <br /><small style="color: gray">Karachi •
+                                    1 helper interested</small></span>
+                            <button class="btn-action">Open details</button>
+                        </div>
+                    </div>
+
+                    <div class="request-card">
+                        <div class="tag-row">
+                            <span class="tag cat"
+                                style="background: #eef2ff; color: #444">Design</span>
+                            <span class="tag"
+                                style="background: #fffbe6; color: #faad14">Medium</span>
+                        </div>
+                        <h4>Looking for Figma feedback on a volunteer event
+                            poster</h4>
+                        <p>
+                            I have a draft poster for a campus community event
+                            and want
+                            sharper hierarchy and spacing.
+                        </p>
+                        <div
+                            style="
+                display: flex;
+                justify-content: space-between;
+                margin-top: 20px;
+                align-items: center;
+              ">
+                            <span
+                                style="font-size: 13px; font-weight: 600"
+                                id="user-name-small">User <br /><small
+                                    style="color: gray">Lahore • 1 helper
+                                    interested</small></span>
+                            <button class="btn-action">Open details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="panel">
+                        <h3 style="margin-top: 0">AI Insights</h3>
+                        <p
+                            style="
+                font-size: 13px;
+                font-weight: bold;
+                color: var(--text-gray);
+              ">
+                            Suggested actions for you
+                        </p>
+                        <div style="font-size: 13px; line-height: 2">
+                            <div
+                                style="
+                  display: flex;
+                  justify-content: space-between;
+                  border-bottom: 1px solid #eee;
+                  padding: 5px 0;
+                ">
+                                <span>Most requested category</span>
+                                <strong>Web Development</strong>
+                            </div>
+                            <div
+                                style="
+                  display: flex;
+                  justify-content: space-between;
+                  border-bottom: 1px solid #eee;
+                  padding: 5px 0;
+                ">
+                                <span>Your strongest trust driver</span>
+                                <strong>Design Ally</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3 style="margin-top: 0">Notifications</h3>
+                        <div class="notification-item">
+                            <div>
+                                <strong>New helper matched!</strong><br />
+                                <small>Match • 12 min ago</small>
+                            </div>
+                            <span class="badge-unread">Unread</span>
+                        </div>
+                        <div class="notification-item">
+                            <div>
+                                <strong>Trust score increased</strong><br />
+                                <small>Reputation • 1 hr ago</small>
+                            </div>
+                            <span class="badge-unread">Unread</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      <script>
+  // --- Navigation Helpers ---
+  function navigateToExplore() {
+    window.location.href = "http://127.0.0.1:5500/frontend/explore.html";
+  }
+
+  const gotofeed = document.getElementById("gotofeed");
+  if (gotofeed) {
+    gotofeed.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateToExplore();
+    });
+  }
+
+  // --- Dynamic Dashboard Logic ---
+  async function initDashboard() {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      window.location.href = "auth.html";
+      return;
+    }
+
+    try {
+      // 1. Fetch User Data (For Greeting)
+      const userRes = await fetch("http://localhost:3000/user/me", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const userData = await userRes.json();
+
+      if (userData.success) {
+        const nameElement = document.getElementById("user-greeting");
+        if (nameElement) {
+          nameElement.innerText = `Welcome back, ${userData.user.username}.`;
+        }
+      }
+
+      // 2. Fetch Recent Requests (To replace Dummy Data)
+      const reqRes = await fetch("http://localhost:3000/api/v1/request/all");
+      const reqData = await reqRes.json();
+
+      // Maan lo aapka container jisme cards hain wo ".stats-grid" hai ya koi aur 
+      // Main yahan ek container select kar raha hoon jisme dashboard cards aate hain
+      const requestContainer = document.querySelector(".stats-grid"); 
+
+      if (reqData.success && requestContainer) {
+        // Pehle dummy content clear karo (sirf cards wala hissa)
+        requestContainer.innerHTML = ''; 
+
+        // Sirf top 3 recent requests dikhate hain dashboard pe
+        const recentRequests = reqData.requests.slice(0, 3);
+
+        recentRequests.forEach(req => {
+          const card = `
+            <div class="stat-card" style="cursor:pointer" onclick="window.location.href='mock.html?id=${req._id}'">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                 <span style="font-size:12px; font-weight:bold; color:#1a6b5a; text-transform:uppercase;">${req.category}</span>
+                 <span style="font-size:10px; background:#e8f3f0; padding:2px 8px; border-radius:10px;">${req.status}</span>
+              </div>
+              <h3 style="margin:10px 0; font-size:16px;">${req.title}</h3>
+              <p style="font-size:13px; color:#666;">${req.description.substring(0, 60)}...</p>
+              <div style="margin-top:15px; font-size:12px; font-weight:bold;">
+                By: ${req.userId.username}
+              </div>
+            </div>
+          `;
+          requestContainer.insertAdjacentHTML('beforeend', card);
+        });
+      }
+
+    } catch (error) {
+      console.error("Dashboard Fetch Error:", error);
+    }
+  }
+
+  // --- Nav Links & Logo Logic ---
+  document.querySelectorAll(".nav-links li").forEach((link) => {
+    link.addEventListener("click", function () {
+      const page = this.getAttribute("data-page");
+      if (page === "explore") navigateToExplore();
+      else if (page === "dashboard") console.log("Already on dashboard");
+      else alert(`${page} page coming soon!`);
+    });
+  });
+
+  const logo = document.querySelector(".navbar div:first-child");
+  if (logo) {
+    logo.style.cursor = "pointer";
+    logo.addEventListener("click", () => {
+      window.location.href = "http://127.0.0.1:5500/frontend/dashboard.html";
+    });
+  }
+
+  window.onload = initDashboard;
+</script>
+    </body>
+</html>

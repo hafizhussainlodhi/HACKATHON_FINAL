@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Request Detail - HelpHub AI</title>
+        <style>
+        :root {
+            --primary-dark: #1a2b2b;
+            --primary-green: #1a6b5a;
+            --accent-teal: #00a63d;
+            --bg-off-white: #fdfdfb;
+            --text-gray: #555;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* Premium Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-off-white); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--primary-green); 
+            border-radius: 10px;
+            border: 3px solid var(--bg-off-white);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4f6f3;
+            color: #333;
+        }
+
+        /* Fixed Navbar at Top */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1.2rem; }
+        .logo-box { background: var(--primary-green); color: white; padding: 5px 10px; border-radius: 8px; }
+        
+        .nav-links { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { text-decoration: none; color: var(--text-gray); font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-green); }
+
+        /* Main Content Padding for Fixed Nav */
+        .container {
+            max-width: 1100px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--primary-dark);
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+        }
+
+        .badge-row { display: flex; gap: 10px; margin-bottom: 20px; }
+        .badge { padding: 5px 15px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+        .badge.career { background: rgba(255,255,255,0.1); color: #a5d6a7; }
+        .badge.low { background: rgba(255,255,255,0.1); color: #fff59d; }
+        .badge.solved { background: rgba(0, 166, 61, 0.2); color: #00a63d; }
+
+        .hero-section h1 { font-size: 2.5rem; margin: 0 0 15px 0; line-height: 1.2; }
+        .hero-section p { opacity: 0.8; font-size: 1.1rem; max-width: 800px; }
+
+        /* Grid Layout */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+        }
+
+        .card-title { font-size: 12px; font-weight: bold; color: var(--primary-green); text-transform: uppercase; margin-bottom: 20px; display: block; letter-spacing: 1px; }
+
+        /* AI Summary */
+        .ai-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+        .ai-icon { background: #e8f5e9; color: var(--primary-green); width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        
+        .tags { display: flex; gap: 10px; margin-top: 20px; }
+        .tag { background: #f0f4f2; padding: 6px 15px; border-radius: 12px; font-size: 13px; color: #444; }
+
+        /* Actions */
+        .btn-group { display: flex; gap: 15px; }
+        .btn { padding: 12px 25px; border-radius: 25px; border: none; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .btn-primary { background: var(--primary-green); color: white; }
+        .btn-outline { background: white; border: 1px solid #ddd; color: var(--text-gray); }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* Helper List */
+        .helper-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f9fbfa;
+            border-radius: 18px;
+            margin-bottom: 12px;
+        }
+
+        .helper-info { display: flex; align-items: center; gap: 12px; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #ffe0b2; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #e65100; }
+        
+        .trust-badge { background: #e8f5e9; color: var(--primary-green); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+
+    </style>
+    </head>
+    <body>
+
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo-box">H</div>
+                <span>HelpHub AI</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="#">Messages</a></li>
+            </ul>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <span style="font-size: 14px; color: var(--text-gray);">Ayesha
+                    Khan</span>
+                <div
+                    style="width: 35px; height: 35px; border-radius: 50%; background: #ddd;"></div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="hero-section">
+                <div class="badge-row">
+                    <span class="badge career">Career</span>
+                    <span class="badge low">Low Urgency</span>
+                    <span class="badge solved">Solved</span>
+                </div>
+                <p
+                    style="font-size: 12px; font-weight: bold; margin-bottom: 10px; opacity: 0.6;">REQUEST
+                    DETAIL</p>
+                <h1>Need portfolio interview support for internship applications</h1>
+                <p>Applying to frontend internships and need someone to practice
+                    behavioral and technical interview questions with me.</p>
+            </div>
+
+            <div class="detail-grid">
+                <div class="left-col">
+                    <div class="card">
+                        <span class="card-title">AI Summary</span>
+                        <div class="ai-header">
+                            <div class="ai-icon">H</div>
+                            <strong>HelpHub AI</strong>
+                        </div>
+                        <p
+                            style="color: var(--text-gray); line-height: 1.6;">The
+                            user is looking for a peer to conduct portfolio
+                            interviews focusing on frontend development and soft
+                            skills. High emphasis on entry-level internship
+                            requirements.</p>
+                        <div class="tags">
+                            <span class="tag">Interview Prep</span>
+                            <span class="tag">Career</span>
+                            <span class="tag">Frontend</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">Actions</span>
+                        <div class="btn-group">
+                            <button class="btn btn-primary">I can help</button>
+                            <button class="btn btn-outline">Mark as
+                                solved</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-col">
+                    <div class="card">
+                        <span class="card-title">Requester</span>
+                        <div class="helper-info">
+                            <div class="avatar"
+                                style="background: #c5cae9; color: #1a237e;">SN</div>
+                            <div>
+                                <strong style="display:block;">Sara
+                                    Noor</strong>
+                                <small style="color:gray;">Karachi,
+                                    Pakistan</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">Helpers</span>
+                        <p
+                            style="font-size: 14px; font-weight: bold; margin-bottom: 15px;">People
+                            ready to support</p>
+
+                        <div class="helper-item">
+                            <div class="helper-info">
+                                <div class="avatar">AK</div>
+                                <div>
+                                    <span
+                                        style="font-size: 13px; font-weight: 600;">Ayesha
+                                        Khan</span>
+                                    <small
+                                        style="display:block; font-size: 11px; color: gray;">Figma,
+                                        UI/UX, HTML/CSS</small>
+                                </div>
+                            </div>
+                            <span class="trust-badge">Trust 100%</span>
+                        </div>
+
+                        <div class="helper-item">
+                            <div class="helper-info">
+                                <div class="avatar"
+                                    style="background: #ffccbc; color: #bf360c;">HA</div>
+                                <div>
+                                    <span
+                                        style="font-size: 13px; font-weight: 600;">Hassan
+                                        Ali</span>
+                                    <small
+                                        style="display:block; font-size: 11px; color: gray;">JavaScript,
+                                        React, Git</small>
+                                </div>
+                            </div>
+                            <span class="trust-badge"
+                                style="background: #fff3e0; color: #ef6c00;">Trust
+                                88%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </body>
+    <script>
+    // 1. URL se Request ID nikalna
+    const getRequestId = () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get('id');
+    };
+
+    async function loadRequestDetail() {
+        const requestId = getRequestId();
+        
+        if (!requestId) {
+            alert("No Request ID found!");
+            window.location.href = 'explore.html';
+            return;
+        }
+
+        try {
+            // 2. Backend se specific request ka data mangwana
+            const response = await fetch(`http://localhost:3000/api/v1/request/detail/${requestId}`);
+            const data = await response.json();
+
+            if (data.success) {
+                const req = data.request;
+
+                // 3. UI Update karna (HTML Elements ki IDs ke mutabiq)
+                // Hero Section
+                document.querySelector('.hero-section h1').innerText = req.title;
+                document.querySelector('.hero-section p').innerText = req.description;
+                
+                // Badges (Category aur Urgency)
+                const badgeRow = document.querySelector('.badge-row');
+                badgeRow.innerHTML = `
+                    <span class="badge career">${req.category}</span>
+                    <span class="badge low">${req.urgency} Urgency</span>
+                    <span class="badge solved">${req.status}</span>
+                `;
+
+                // AI Summary Card
+                document.querySelector('.left-col .card p').innerText = `This is a ${req.category} request posted for ${req.location}. Skills required include ${req.skills.join(', ')}.`;
+
+                // Tags (Skills)
+                const tagsContainer = document.querySelector('.tags');
+                tagsContainer.innerHTML = req.skills.map(skill => `<span class="tag">${skill}</span>`).join('');
+
+                // Requester Info
+                const requesterName = document.querySelector('.right-col .helper-info strong');
+                const requesterLoc = document.querySelector('.right-col .helper-info small');
+                const requesterAvatar = document.querySelector('.right-col .avatar');
+
+                if(req.userId) {
+                    requesterName.innerText = req.userId.username;
+                    requesterLoc.innerText = `${req.location}, Pakistan`;
+                    requesterAvatar.innerText = req.userId.username.substring(0, 2).toUpperCase();
+                }
+
+            } else {
+                alert("Request not found!");
+            }
+        } catch (error) {
+            console.error("Error fetching details:", error);
+            alert("Could not load details. Make sure backend is running!");
+        }
+    }
+
+    // Page load hote hi data fetch karo
+    window.onload = loadRequestDetail;
+</script>
+</html>

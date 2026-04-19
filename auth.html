@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authenticate - HelpHub AI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific Styles for Auth Page to match your image */
+        .auth-container {
+            display: flex;
+            min-height: 90vh;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px;
+        }
+
+        .auth-card-left {
+            background: #1a2b2b;
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            width: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-card-right {
+            background: #fdfdfb;
+            padding: 50px;
+            border-radius: 30px;
+            width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            position: relative;
+        }
+
+        .form-box { display: none; }
+        .form-box.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .input-group { margin-bottom: 20px; }
+        .input-row { display: flex; gap: 15px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #555; }
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            border: none;
+            background: #1a6b5a;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover { background: #145245; }
+
+        /* Side Alert Notification */
+        #side-alert {
+            position: fixed;
+            top: 20px;
+            right: -400px;
+            background: #1a6b5a;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: 0.5s ease-in-out;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #side-alert.show { right: 20px; }
+
+        .toggle-link { color: #1a6b5a; cursor: pointer; font-weight: 600; font-size: 13px; text-decoration: underline; }
+        
+        /* Loading spinner for better UX */
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="side-alert">
+        <div class="icon">✓</div>
+        <div id="alert-msg">Message here...</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo-icon">H</div>
+            <span class="logo-text">HelpHub AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" style="text-decoration:none; color:inherit;">Home</a></li>
+            <li>Explore</li>
+            <li>Leaderboard</li>
+        </ul>
+    </nav>
+
+    <div class="container auth-container">
+        <div class="auth-card-left">
+            <span style="font-size: 12px; font-weight: 700; opacity: 0.7;">COMMUNITY ACCESS</span>
+            <h1 style="font-size: 3rem; margin: 20px 0; color: white">Enter the support network.</h1>
+            <p style="opacity: 0.8; font-size: 14px;">Choose an identity, set your role, and jump into a multi-page product flow designed for asking, offering, and tracking help.</p>
+            <ul style="margin-top: 30px; list-style: none; font-size: 14px; opacity: 0.9;">
+                <li style="margin-bottom: 10px;">• Role-based entry for Need Help, Can Help, or Both</li>
+                <li style="margin-bottom: 10px;">• Direct path into dashboard and AI Center</li>
+                <li>• Secure authentication powered by Node.js</li>
+            </ul>
+        </div>
+
+        <div class="auth-card-right">
+            
+            <div id="login-box" class="form-box">
+                <span style="color: #1a6b5a; font-weight: 700; font-size: 12px;">LOGIN</span>
+                <h2 style="margin: 10px 0 30px 0;">Welcome back.</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="name@email.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPass" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Login to account</button>
+                </form>
+                <p style="margin-top: 20px; font-size: 13px;">Don't have an account? <span class="toggle-link" onclick="showBox('signup-box')">Signup</span></p>
+                <p style="margin-top: 10px; font-size: 13px;"><span class="toggle-link" onclick="showBox('forget-box')">Forgot Password?</span></p>
+            </div>
+
+            <div id="signup-box" class="form-box active">
+                <span style="color: #1a6b5a; font-weight: 700; font-size: 12px;">SIGNUP</span>
+                <h2 style="margin: 10px 0 30px 0;">Create your profile.</h2>
+                <form id="signupForm">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="signUser" placeholder="Ayesha Khan" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="signEmail" placeholder="community@helphub.ai" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="signPass" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-submit" id="signupBtn">Create Account</button>
+                </form>
+                <p style="margin-top: 20px; font-size: 13px;">Already have an account? <span class="toggle-link" onclick="showBox('login-box')">Login</span></p>
+            </div>
+
+            <div id="forget-box" class="form-box">
+                <span style="color: #1a6b5a; font-weight: 700; font-size: 12px;">RECOVERY</span>
+                <h2 style="margin: 10px 0 30px 0;">Reset Password.</h2>
+                <form id="forgetForm">
+                    <div class="input-group">
+                        <label>Enter Registered Email</label>
+                        <input type="email" id="forgetEmail" placeholder="name@email.com" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Send OTP</button>
+                </form>
+                <p style="margin-top: 20px; font-size: 13px;"><span class="toggle-link" onclick="showBox('login-box')">Back to Login</span></p>
+            </div>
+
+            <div id="otp-box" class="form-box">
+                <h2 style="margin: 10px 0 30px 0;">Verify OTP.</h2>
+                <form id="otpForm">
+                    <div class="input-group">
+                        <label>Check your email for OTP</label>
+                        <input type="text" id="otpValue" placeholder="123456" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Verify OTP</button>
+                </form>
+            </div>
+
+            <div id="change-box" class="form-box">
+                <h2 style="margin: 10px 0 30px 0;">Set New Password.</h2>
+                <form id="changeForm">
+                    <div class="input-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPass" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confPass" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Update Password</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://localhost:3000/user"; // Aapka backend port
+
+        // --- UI Switching Logic ---
+        function showBox(boxId) {
+            document.querySelectorAll('.form-box').forEach(box => box.classList.remove('active'));
+            document.getElementById(boxId).classList.add('active');
+        }
+
+        // --- Side Alert Logic ---
+        function showAlert(msg, isError = false) {
+            const alertBox = document.getElementById('side-alert');
+            const alertMsg = document.getElementById('alert-msg');
+            alertMsg.innerText = msg;
+            // Change background color for errors if needed
+            if(isError) {
+                alertBox.style.background = "#c0392b";
+            } else {
+                alertBox.style.background = "#1a6b5a";
+            }
+            alertBox.classList.add('show');
+            setTimeout(() => { 
+                alertBox.classList.remove('show');
+                // Reset background after hiding
+                setTimeout(() => {
+                    alertBox.style.background = "#1a6b5a";
+                }, 500);
+            }, 5000);
+        }
+
+        // Helper to set loading state on button
+        function setButtonLoading(button, isLoading, originalText) {
+            if(isLoading) {
+                button.disabled = true;
+                button.innerHTML = '<span class="loading-spinner"></span> Creating...';
+            } else {
+                button.disabled = false;
+                button.innerHTML = originalText || 'Create Account';
+            }
+        }
+
+        // --- SIGNUP API CALL (NO EMAIL VERIFICATION, REDIRECT TO LOGIN PAGE AFTER SUCCESS) ---
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('signUser').value.trim();
+            const email = document.getElementById('signEmail').value.trim();
+            const password = document.getElementById('signPass').value;
+            
+            // Basic validation
+            if(!username || !email || !password) {
+                showAlert("Please fill all fields", true);
+                return;
+            }
+            if(password.length < 6) {
+                showAlert("Password must be at least 6 characters", true);
+                return;
+            }
+            if(!email.includes('@') || !email.includes('.')) {
+                showAlert("Please enter a valid email address", true);
+                return;
+            }
+            
+            const submitBtn = document.getElementById('signupBtn');
+            const originalBtnText = submitBtn.innerHTML;
+            setButtonLoading(submitBtn, true, originalBtnText);
+            
+            try {
+                const data = {
+                    username: username,
+                    email: email,
+                    password: password
+                };
+
+                const res = await fetch(`${API_BASE}/registrer`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await res.json();
+                
+                if(result.success) {
+                    // No email verification step - directly show success and redirect to login page
+                    showAlert("Account created successfully! Please login to continue.");
+                    // Reset form fields
+                    document.getElementById('signupForm').reset();
+                    // Redirect to login page after short delay
+                    setTimeout(() => {
+                        showBox('login-box');
+                        // Clear any previous login form values for fresh start
+                        document.getElementById('loginEmail').value = email; // Optional: prefill email for convenience
+                        document.getElementById('loginPass').value = '';
+                    }, 1500);
+                } else {
+                    // Handle specific error messages from backend
+                    let errorMsg = result.message || "Signup failed. Please try again.";
+                    if(errorMsg.toLowerCase().includes("email already exists") || errorMsg.toLowerCase().includes("duplicate")) {
+                        errorMsg = "This email is already registered. Please login instead.";
+                    }
+                    showAlert(errorMsg, true);
+                }
+            } catch (error) {
+                console.error("Signup error:", error);
+                showAlert("Network error. Please check if backend server is running on port 5500", true);
+            } finally {
+                setButtonLoading(submitBtn, false, originalBtnText);
+            }
+        });
+
+        // --- LOGIN API CALL ---
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPass').value;
+            
+            if(!email || !password) {
+                showAlert("Please enter email and password", true);
+                return;
+            }
+            
+            const loginBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = loginBtn.innerHTML;
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading-spinner"></span> Logging in...';
+            
+            try {
+                const data = {
+                    email: email,
+                    password: password
+                };
+
+                const res = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if(result.success) {
+                    // Save token and go to dashboard
+                    localStorage.setItem('token', result.tokenGenerate);
+                    showAlert("Login successful! Redirecting to dashboard...");
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 800);
+                } else {
+                    showAlert(result.message || "Login failed. Invalid credentials.", true);
+                }
+            } catch (error) {
+                console.error("Login error:", error);
+                showAlert("Network error. Please check backend connection.", true);
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalText;
+            }
+        });
+
+        // --- FORGET PASSWORD API ---
+        let globalEmail = "";
+        document.getElementById('forgetForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            globalEmail = document.getElementById('forgetEmail').value.trim();
+            if(!globalEmail) {
+                showAlert("Please enter your email address", true);
+                return;
+            }
+            
+            const forgetBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = forgetBtn.innerHTML;
+            forgetBtn.disabled = true;
+            forgetBtn.innerHTML = '<span class="loading-spinner"></span> Sending...';
+            
+            try {
+                const res = await fetch(`${API_BASE}/forgetPassword`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: globalEmail })
+                });
+                const result = await res.json();
+                if(result.success) {
+                    showAlert("OTP sent to your email! Please check inbox/spam.");
+                    showBox('otp-box');
+                } else {
+                    showAlert(result.message || "Failed to send OTP", true);
+                }
+            } catch (error) {
+                showAlert("Network error. Could not send OTP.", true);
+            } finally {
+                forgetBtn.disabled = false;
+                forgetBtn.innerHTML = originalText;
+            }
+        });
+
+        // --- VERIFY OTP API ---
+        document.getElementById('otpForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const otp = document.getElementById('otpValue').value.trim();
+            if(!otp) {
+                showAlert("Please enter OTP", true);
+                return;
+            }
+            
+            const otpBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = otpBtn.innerHTML;
+            otpBtn.disabled = true;
+            otpBtn.innerHTML = '<span class="loading-spinner"></span> Verifying...';
+            
+            try {
+                const res = await fetch(`${API_BASE}/verifyOtp/${globalEmail}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ otp })
+                });
+                const result = await res.json();
+                if(result.success) {
+                    showAlert("OTP verified! Set your new password.");
+                    showBox('change-box');
+                } else {
+                    showAlert(result.message || "Invalid OTP", true);
+                }
+            } catch (error) {
+                showAlert("Verification failed. Try again.", true);
+            } finally {
+                otpBtn.disabled = false;
+                otpBtn.innerHTML = originalText;
+            }
+        });
+
+        // --- CHANGE PASSWORD API ---
+        document.getElementById('changeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newPass = document.getElementById('newPass').value;
+            const confPass = document.getElementById('confPass').value;
+            
+            if(!newPass || !confPass) {
+                showAlert("Please fill both password fields", true);
+                return;
+            }
+            if(newPass.length < 6) {
+                showAlert("Password must be at least 6 characters", true);
+                return;
+            }
+            if(newPass !== confPass) {
+                showAlert("Passwords do not match", true);
+                return;
+            }
+            
+            const changeBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = changeBtn.innerHTML;
+            changeBtn.disabled = true;
+            changeBtn.innerHTML = '<span class="loading-spinner"></span> Updating...';
+            
+            try {
+                const data = {
+                    newPassword: newPass,
+                    confirmPassword: confPass
+                };
+                const res = await fetch(`${API_BASE}/changePassword/${globalEmail}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if(result.success) {
+                    showAlert("Password updated successfully! Please login with new password.");
+                    // Reset OTP and password fields
+                    document.getElementById('otpValue').value = '';
+                    document.getElementById('newPass').value = '';
+                    document.getElementById('confPass').value = '';
+                    showBox('login-box');
+                } else {
+                    showAlert(result.message || "Failed to update password", true);
+                }
+            } catch (error) {
+                showAlert("Network error. Could not update password.", true);
+            } finally {
+                changeBtn.disabled = false;
+                changeBtn.innerHTML = originalText;
+            }
+        });
+
+        // --- Ensure the page opens on SIGNUP page (active class already set, but double-check) ---
+        // Force signup box active when page loads (in case any hash or previous state)
+        window.addEventListener('DOMContentLoaded', () => {
+            // Make sure signup-box is visible, login-box hidden
+            document.querySelectorAll('.form-box').forEach(box => box.classList.remove('active'));
+            const signupBox = document.getElementById('signup-box');
+            if(signupBox) signupBox.classList.add('active');
+            
+            // Clear any leftover alert on page load
+            const alertBox = document.getElementById('side-alert');
+            if(alertBox.classList.contains('show')) {
+                alertBox.classList.remove('show');
+            }
+            
+            // Check for any redirect message from email verification? But we removed email verification.
+            // However, just in case some legacy hash, we ignore.
+            if(window.location.hash === '#login') {
+                // Just a safety: do nothing because we don't have verification anymore.
+                console.log("No email verification required");
+            }
+        });
+        
+        // Additional small enhancement: Clear forms when switching between signup and login
+        const originalShowBox = showBox;
+        window.showBox = function(boxId) {
+            originalShowBox(boxId);
+            // Optionally clear sensitive fields when switching to improve UX
+            if(boxId === 'signup-box') {
+                // Don't auto-clear everything, but if needed we can keep as is
+            } else if(boxId === 'login-box') {
+                // Keep fields as they might be prefilled
+            }
+        };
+        
+        // Expose showBox globally for inline onclick handlers
+        window.showBox = showBox;
+        
+        // Handle any errors gracefully
+        window.addEventListener('unhandledrejection', function(event) {
+            console.error("Unhandled promise rejection:", event.reason);
+            showAlert("An unexpected error occurred. Please check your connection.", true);
+        });
+        
+        // Additional check for backend availability (optional silent ping)
+        async function checkBackend() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3000);
+                const response = await fetch(`${API_BASE}/registrer`, {
+                    method: 'OPTIONS',
+                    signal: controller.signal
+                }).catch(() => null);
+                clearTimeout(timeoutId);
+                if(!response) {
+                    console.warn("Backend not reachable on port 5500");
+                }
+            } catch(e) {
+                console.warn("Backend connection check failed");
+            }
+        }
+        // Silent check (doesn't disturb user)
+        setTimeout(checkBackend, 1000);
+    </script>
+</body>
+</html>
